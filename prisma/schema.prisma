@@ -1,0 +1,286 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  OWNER
+  ADMIN
+  MANAGER
+  ANALYST
+  VIEWER
+}
+
+enum AuditStatus {
+  DRAFT
+  UPLOADING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum AuditItemStatus {
+  OK
+  OK_ROUNDING
+  DIVERGENT
+  MISSING_IN_A
+  MISSING_IN_B
+  WARNING
+  ERROR
+}
+
+enum FileKind {
+  REPORT_A
+  REPORT_B
+  EXPORT_PDF
+  EXPORT_XLSX
+  OTHER
+}
+
+model Tenant {
+  id        String   @id @default(cuid())
+  name      String
+  document  String?
+  slug      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users         Membership[]
+  companies     Company[]
+  audits        Audit[]
+  settings      AuditSetting[]
+  logs          AuditLog[]
+  apiKeys       ApiKey[]
+  notifications Notification[]
+
+  @@map("tenants")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String?
+  avatarUrl    String?
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  memberships   Membership[]
+  audits        Audit[]
+  logs          AuditLog[]
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model Membership {
+  id        String   @id @default(cuid())
+  tenantId  String
+  userId    String
+  role      UserRole @default(ANALYST)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, userId])
+  @@index([tenantId])
+  @@index([userId])
+  @@map("memberships")
+}
+
+model Company {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  document  String?
+  code      String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  audits Audit[]
+
+  @@index([tenantId])
+  @@map("companies")
+}
+
+model Audit {
+  id                   String      @id @default(cuid())
+  tenantId             String
+  companyId            String?
+  userId               String
+  title                String
+  description          String?
+  status               AuditStatus @default(DRAFT)
+  toleranceCents       Int         @default(50)
+  totalItems           Int         @default(0)
+  matchedItems         Int         @default(0)
+  okItems              Int         @default(0)
+  okRoundingItems      Int         @default(0)
+  divergentItems       Int         @default(0)
+  missingInAItems      Int         @default(0)
+  missingInBItems      Int         @default(0)
+  warningItems         Int         @default(0)
+  errorItems           Int         @default(0)
+  totalDifferenceCents Int         @default(0)
+  startedAt            DateTime?
+  completedAt          DateTime?
+  failedReason         String?
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+
+  tenant  Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  company Company?     @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  user    User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  files   AuditFile[]
+  items   AuditItem[]
+  exports ExportFile[]
+  logs    AuditLog[]
+
+  @@index([tenantId])
+  @@index([companyId])
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("audits")
+}
+
+model AuditFile {
+  id           String   @id @default(cuid())
+  auditId      String
+  kind         FileKind
+  originalName String
+  mimeType     String?
+  sizeBytes    Int?
+  storagePath  String
+  checksum     String?
+  createdAt    DateTime @default(now())
+
+  audit Audit @relation(fields: [auditId], references: [id], onDelete: Cascade)
+
+  @@index([auditId])
+  @@index([kind])
+  @@map("audit_files")
+}
+
+model AuditItem {
+  id                     String          @id @default(cuid())
+  auditId                String
+  cte                    String
+  status                 AuditItemStatus
+  companyAValueCents     Int?
+  driverAValueCents      Int?
+  companyBValueCents     Int?
+  driverBValueCents      Int?
+  companyDifferenceCents Int?
+  driverDifferenceCents  Int?
+  sourceA                Json?
+  sourceB                Json?
+  notes                  String?
+  createdAt              DateTime        @default(now())
+  updatedAt              DateTime        @updatedAt
+
+  audit Audit @relation(fields: [auditId], references: [id], onDelete: Cascade)
+
+  @@index([auditId])
+  @@index([cte])
+  @@index([status])
+  @@map("audit_items")
+}
+
+model AuditSetting {
+  id                     String   @id @default(cuid())
+  tenantId               String
+  defaultToleranceCents  Int      @default(50)
+  roundingToleranceCents Int      @default(50)
+  useFallbackFields      Boolean  @default(true)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId])
+  @@map("audit_settings")
+}
+
+model ExportFile {
+  id          String   @id @default(cuid())
+  auditId     String
+  kind        FileKind
+  fileName    String
+  mimeType    String?
+  storagePath String
+  sizeBytes   Int?
+  createdAt   DateTime @default(now())
+
+  audit Audit @relation(fields: [auditId], references: [id], onDelete: Cascade)
+
+  @@index([auditId])
+  @@map("export_files")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  tenantId  String
+  auditId   String?
+  userId    String?
+  action    String
+  message   String?
+  metadata  Json?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  audit  Audit? @relation(fields: [auditId], references: [id], onDelete: SetNull)
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([auditId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  tenantId   String
+  name       String
+  keyHash    String
+  lastUsedAt DateTime?
+  active     Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("api_keys")
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  tenantId  String
+  userId    String?
+  title     String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@map("notifications")
+}

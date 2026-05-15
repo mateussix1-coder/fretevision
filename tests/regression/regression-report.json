@@ -1,0 +1,197 @@
+{
+  "summary": {
+    "totalItems": 62,
+    "matchedItems": 55,
+    "okItems": 0,
+    "okRoundingItems": 15,
+    "divergentItems": 40,
+    "missingInAItems": 6,
+    "missingInBItems": 1,
+    "warningItems": 0,
+    "errorItems": 0,
+    "totalDifferenceCents": 6879382
+  },
+  "firstItems": [
+    {
+      "cte": "43",
+      "status": "DIVERGENT",
+      "companyAValueCents": 220264,
+      "driverAValueCents": 201291,
+      "companyBValueCents": 220264,
+      "driverBValueCents": 193832,
+      "companyDifferenceCents": 0,
+      "driverDifferenceCents": 7459,
+      "sourceA": {
+        "page": 1
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "-9,25%"
+      },
+      "notes": null
+    },
+    {
+      "cte": "44",
+      "status": "DIVERGENT",
+      "companyAValueCents": 220264,
+      "driverAValueCents": 201291,
+      "companyBValueCents": 220264,
+      "driverBValueCents": 193832,
+      "companyDifferenceCents": 0,
+      "driverDifferenceCents": 7459,
+      "sourceA": {
+        "page": 1
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "-9,25%"
+      },
+      "notes": null
+    },
+    {
+      "cte": "46",
+      "status": "DIVERGENT",
+      "companyAValueCents": 264317,
+      "driverAValueCents": 241550,
+      "companyBValueCents": 264317,
+      "driverBValueCents": 232599,
+      "companyDifferenceCents": 0,
+      "driverDifferenceCents": 8951,
+      "sourceA": {
+        "page": 1
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "-9,25%"
+      },
+      "notes": null
+    },
+    {
+      "cte": "47",
+      "status": "DIVERGENT",
+      "companyAValueCents": 88106,
+      "driverAValueCents": 80517,
+      "companyBValueCents": 88106,
+      "driverBValueCents": 77533,
+      "companyDifferenceCents": 0,
+      "driverDifferenceCents": 2984,
+      "sourceA": {
+        "page": 1
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "-9,25%"
+      },
+      "notes": null
+    },
+    {
+      "cte": "48",
+      "status": "MISSING_IN_A",
+      "companyAValueCents": null,
+      "driverAValueCents": null,
+      "companyBValueCents": 928000,
+      "driverBValueCents": 816640,
+      "companyDifferenceCents": -928000,
+      "driverDifferenceCents": -816640,
+      "sourceA": {
+        "page": null
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "-9,25%"
+      },
+      "notes": null
+    },
+    {
+      "cte": "49",
+      "status": "MISSING_IN_A",
+      "companyAValueCents": null,
+      "driverAValueCents": null,
+      "companyBValueCents": 928000,
+      "driverBValueCents": 816640,
+      "companyDifferenceCents": -928000,
+      "driverDifferenceCents": -816640,
+      "sourceA": {
+        "page": null
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "-9,25%"
+      },
+      "notes": null
+    },
+    {
+      "cte": "50",
+      "status": "MISSING_IN_A",
+      "companyAValueCents": null,
+      "driverAValueCents": null,
+      "companyBValueCents": 928000,
+      "driverBValueCents": 816640,
+      "companyDifferenceCents": -928000,
+      "driverDifferenceCents": -816640,
+      "sourceA": {
+        "page": null
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "-9,25%"
+      },
+      "notes": null
+    },
+    {
+      "cte": "51",
+      "status": "DIVERGENT",
+      "companyAValueCents": 629000,
+      "driverAValueCents": 555000,
+      "companyBValueCents": 629000,
+      "driverBValueCents": 0,
+      "companyDifferenceCents": 0,
+      "driverDifferenceCents": 555000,
+      "sourceA": {
+        "page": 1
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "73,75%"
+      },
+      "notes": null
+    },
+    {
+      "cte": "52",
+      "status": "DIVERGENT",
+      "companyAValueCents": 555000,
+      "driverAValueCents": 518000,
+      "companyBValueCents": 555000,
+      "driverBValueCents": 460650,
+      "companyDifferenceCents": 0,
+      "driverDifferenceCents": 57350,
+      "sourceA": {
+        "page": 1
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "-9,25%"
+      },
+      "notes": null
+    },
+    {
+      "cte": "53",
+      "status": "DIVERGENT",
+      "companyAValueCents": 74000,
+      "driverAValueCents": 76849,
+      "companyBValueCents": 74000,
+      "driverBValueCents": 61420,
+      "companyDifferenceCents": 0,
+      "driverDifferenceCents": 15429,
+      "sourceA": {
+        "page": 1
+      },
+      "sourceB": {
+        "page": 1,
+        "margin": "-9,25%"
+      },
+      "notes": null
+    }
+  ],
+  "engine": "legacy-python"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "fretevision",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.1.2",
+  "scripts": {
+    "dev": "corepack pnpm -r --parallel dev",
+    "build": "corepack pnpm -r build",
+    "lint": "corepack pnpm -r lint && node scripts/check-workspace.mjs",
+    "typecheck": "corepack pnpm -r typecheck",
+    "test": "corepack pnpm -r test && node scripts/run-regression.mjs --skip-python-if-missing",
+    "test:e2e": "playwright test",
+    "prisma": "prisma",
+    "postinstall": "prisma generate",
+    "validate": "corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.0",
+    "@types/node": "^24.0.0",
+    "@prisma/client": "^6.10.0",
+    "bcryptjs": "^3.0.2",
+    "prisma": "^6.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}
